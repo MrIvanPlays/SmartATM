@@ -55,7 +55,7 @@ tasks {
 bukkitPluginYaml {
     name = rootProject.name
     main = "com.mrivanplays.smartatm.SmartATMPlugin"
-    apiVersion = libs.versions.minecraft.get()
+    apiVersion = "26.1"
     authors.add("Ivan Pekov")
     website = "https://mrivanplays.com/"
     libraries.add("com.mrivanplays:annotationconfig-yaml:" + libs.versions.annotationconfig.get())

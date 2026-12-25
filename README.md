@@ -30,7 +30,7 @@ carry their money as banknotes that can be traded, dropped, robbed, and only eve
 
 You need:
 
-- [Paper](https://papermc.io/downloads/paper) 26.4.1 and Java 25
+- [Paper](https://papermc.io/downloads/paper) 26.1 or newer and Java 25
 - [Vault](https://www.spigotmc.org/resources/vault.34315/) or [VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)
 - An economy plugin that supports Vault, such as [EssentialsX](https://essentialsx.net/)
 
