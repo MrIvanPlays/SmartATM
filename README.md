@@ -102,8 +102,8 @@ With Java 25 installed:
 ./gradlew build
 ```
 
-This also checks the formatting ([open-java-format](https://openjavaformat.dev/), through Spotless) and looks for bugs
-with SpotBugs. To format the code, run `./gradlew spotlessApply`.
+This also checks the formatting ([open-java-format](https://openjavaformat.dev/), through Spotless). To format the
+code, run `./gradlew spotlessApply`.
 
 The jar ends up in `build/libs`. Builds from GitHub Actions carry their build number as the version, such as
 `1.0-b42`; local ones are called `1.0-bunknown`. Every push to the default branch is released automatically.
