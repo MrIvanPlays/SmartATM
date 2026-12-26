@@ -70,6 +70,16 @@ public class SmartATMPlugin extends JavaPlugin {
             SmartATMCommandBrigadier.register(event.registrar(), this);
         });
         getLogger().info("Enabled SmartATM v" + getPluginMeta().getVersion());
+        if (this.configProvider.config().updateCheck()) {
+            getLogger().info("Running an update check, please wait");
+            UpdateChecker.run(this.getPluginMeta().getVersion()).whenComplete((result, ex) -> {
+                if (ex != null) {
+                    getLogger().log(Level.SEVERE, "Failed to check for updates", ex);
+                    return;
+                }
+                UpdateChecker.handleResult(result, new UpdateChecker.ConsoleLoggingFunction(getLogger()));
+            });
+        }
     }
 
     private void setupAtms() {

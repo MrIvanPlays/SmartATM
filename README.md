@@ -55,6 +55,7 @@ Withdrawals and deposits always use the balance of the card's **owner**, no matt
 | Command | Permission | Description |
 |---|---|---|
 | `/atm help` | `smartatm.help` | Lists the commands you can use |
+| `/atm info` | `smartatm.info` | Shows the plugin's version and whether there is a newer one |
 | `/atm create` | `smartatm.create` | Turns the block you are looking at into an ATM |
 | `/atm remove` | `smartatm.remove` | Turns the ATM back into a normal block |
 | `/atm block <player>` | `smartatm.block` | Blocks a player's card, even if they are offline |
@@ -73,6 +74,7 @@ The main settings in `plugins/SmartATM/config.yml`:
 
 | Setting | Default | Description |
 |---|---|---|
+| `updateCheck` | `true` | Whether to ask GitHub for a newer version on startup and in `/atm info` |
 | `robbedCardsWork` | `true` | Whether a card works for anyone who knows its PIN, or just for its owner |
 | `maxWrongPins` | `3` | How many wrong PINs in a row block a card |
 | `firstCardFee` | `0` | What a player's first card costs |

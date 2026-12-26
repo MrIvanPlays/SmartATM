@@ -24,6 +24,7 @@ package com.mrivanplays.smartatm.config;
 
 import com.mrivanplays.annotationconfig.core.annotations.ConfigObject;
 import com.mrivanplays.annotationconfig.core.annotations.ConfigVersion;
+import com.mrivanplays.annotationconfig.core.annotations.Multiline;
 import com.mrivanplays.annotationconfig.core.annotations.comment.Comment;
 import com.mrivanplays.annotationconfig.core.resolver.CommentPlaceholder;
 import com.mrivanplays.annotationconfig.core.resolver.CommentPlaceholderRegistry;
@@ -53,6 +54,9 @@ import org.bukkit.Material;
 @Accessors(fluent = true)
 @SuppressWarnings("FieldMayBeFinal")
 public class SmartATMConfiguration {
+
+    @Comment("Whether to check for updates on plugin start up")
+    private boolean updateCheck = true;
 
     @Comment("Banknote material type")
     @Comment("If there are existing banknotes, changing this would break them")
@@ -157,6 +161,25 @@ public class SmartATMConfiguration {
         private String invalidCard = "<red>This card has been replaced by a newer one.";
         private String busy = "<red>Please wait for your last transaction to finish.";
         private String error = "<red>Something went wrong, please try again later.";
+
+        @Multiline('|')
+        private String infoCommand = """
+            <green>You are running SmartATM version <version>
+            <green>Authors: <authors>
+            <green>View sources on <white><bold><click:open_url:https://github.com/MrIvanPlays/SmartATM>GitHub</click></white>\
+            """;
+
+        private String updateCheckFailed = "<red>Failed to check for updates.";
+        private String updateCheckDev = "<yellow>Could not parse current version. Self-compiled build?";
+        private String updateCheckBuild = "<yellow>Could not check for updates (buildsBehind = -1)";
+        private String updateCheckLatest = "<green>You are running the latest version of SmartATM!";
+
+        @Comment("Available placeholders: <version> - latest version, <behind> - build(s) behind")
+        @Multiline('|')
+        private String updateCheckAvailable = """
+            <yellow>A new version of SmartATM is available, <green><version>
+            <yellow>You are <bold><behind></bold> build(s) behind.
+            """;
     }
 
     public List<Component> loreTransformed(TagResolver... placeholders) {

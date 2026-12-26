@@ -26,10 +26,12 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mrivanplays.smartatm.SmartATMPlugin;
+import com.mrivanplays.smartatm.UpdateChecker;
 import com.mrivanplays.smartatm.config.SmartATMConfiguration;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.AccessLevel;
@@ -60,12 +62,34 @@ class SmartATMCommand {
     @Executes("help")
     @Permission("smartatm.help")
     void help(CommandSender sender) {
-        String commands = Stream.of("reload", "create", "remove", "block", "help")
+        String commands = Stream.of("reload", "create", "remove", "block", "help", "info")
                 .filter(command -> sender.hasPermission("smartatm." + command))
                 .collect(Collectors.joining("|", "<", ">"));
         sender.sendRichMessage(
                 plugin.configProvider().config().messages().commandHelpMap(),
                 Placeholder.unparsed("commands", commands));
+    }
+
+    @Executes("info")
+    @Permission("smartatm.info")
+    void info(CommandSender sender) {
+        sender.sendRichMessage(
+                plugin.configProvider().config().messages().infoCommand(),
+                Placeholder.unparsed("version", plugin.getPluginMeta().getVersion()),
+                Placeholder.unparsed(
+                        "authors", String.join(", ", plugin.getPluginMeta().getAuthors())));
+        if (plugin.configProvider().config().updateCheck()) {
+            UpdateChecker.run(plugin.getPluginMeta().getVersion()).whenComplete((result, ex) -> {
+                if (ex != null) {
+                    sender.sendRichMessage(
+                            plugin.configProvider().config().messages().updateCheckFailed());
+                    plugin.getLogger().log(Level.SEVERE, "Failed to check for updates", ex);
+                    return;
+                }
+
+                UpdateChecker.handleResult(result, new UpdateChecker.CommandSenderLoggingFunction(plugin, sender));
+            });
+        }
     }
 
     @Executes("reload")
