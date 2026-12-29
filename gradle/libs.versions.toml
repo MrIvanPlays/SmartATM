@@ -2,7 +2,7 @@
 # Deps
 minecraft = "26.4.1"
 paper = "26.4.1.build.+"
-annotationconfig = "3.1.2"
+annotationconfig = "3.2.0"
 ormlite = "6.1"
 vault = "1.7.0-R8-RELEASE"
 lombok = "1.18.48"
