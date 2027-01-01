@@ -1,7 +1,7 @@
 /*
  * Copyright (c) $YEAR Ivan Pekov and Contributors
  *
- * This file is part of AnnotationConfig.
+ * This file is part of SmartATM.
  *
  * Licensed under the MIT License.
  * See the LICENSE file in the project root for details.
